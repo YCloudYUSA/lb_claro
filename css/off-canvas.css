@@ -24,8 +24,16 @@
  *   require any patches.
  */
 
-.ui-dialog.ui-dialog-off-canvas {
+/* Core sets the tray colours on the #drupal-off-canvas-wrapper id; match it. */
+#drupal-off-canvas-wrapper.ui-dialog.ui-dialog-off-canvas {
   background-color: #222;
+}
+
+#drupal-off-canvas-wrapper.ui-dialog.ui-dialog-off-canvas .ui-dialog-titlebar {
+  background-color: #111;
+}
+
+.ui-dialog.ui-dialog-off-canvas {
   font-family: BlinkMacSystemFont, -apple-system, "Segoe UI", Roboto, Oxygen-Sans, Ubuntu, Cantarell, "Helvetica Neue", sans-serif;
   font-size: .875rem;
 }
@@ -35,7 +43,6 @@
 }
 
 .ui-dialog.ui-dialog-off-canvas .ui-dialog-titlebar {
-  background-color: #111;
   position: relative;
 }
 

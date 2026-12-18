@@ -40,8 +40,13 @@ function lb_claro_css_alter(&$css, AttachedAssetsInterface $assets): void {
   $route_name = \Drupal::routeMatch()->getRouteName();
   $theme_handler = \Drupal::service('theme_handler');
 
-  // Only target layout builder specific pages.
-  if (preg_match('/^(layout_builder\.([^.]+\.)?)/', $route_name)) {
+  // Only target layout builder specific pages. With CSS aggregation on, the
+  // aggregate file is built in a separate system.css_asset request, so the
+  // route alone is not enough: the library that the layout builder form
+  // attaches also marks the asset set.
+  $is_layout_builder = preg_match('/^(layout_builder\.([^.]+\.)?)/', (string) $route_name)
+    || in_array('lb_claro/layout_builder', $assets->getLibraries(), TRUE);
+  if ($is_layout_builder) {
     // Unset Claro CSS files.
     $claro_css = \Drupal::service('extension.list.theme')->getPath('claro') . '/css';
     if ($theme_handler->themeExists('claro')) {
